@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCS 50 - Complete Preparation Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --info: #4895ef;
+            --danger: #e63946;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--box-shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .progress-card {
+            grid-column: span 2;
+        }
+
+        .progress-bar-container {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.5s ease;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Task Input Form */
+        .task-form {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Task List */
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .task-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .task-subject {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .task-type {
+            background-color: #e9ecef;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .task-counts {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .count {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .count-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .count-label {
+            font-size: 0.7rem;
+            color: #6c757d;
+        }
+
+        /* Charts */
+        .chart-container {
+            height: 300px;
+            margin-top: 1rem;
+        }
+
+        /* Study Plan */
+        .plan-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .plan-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .plan-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .plan-content {
+            display: none;
+        }
+
+        .plan-content.active {
+            display: block;
+        }
+
+        .plan-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .plan-table th, .plan-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .plan-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .plan-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-card {
+                grid-column: span 1;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--success);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>BCS 50</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="#">Study Plan</a></li>
+                        <li><a href="#">Progress</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">Mock Tests</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline"><i class="fas fa-user"></i> Login</button>
+                    <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Overview -->
+        <section class="dashboard-grid">
+            <div class="card progress-card">
+                <div class="card-header">
+                    <h2 class="card-title">Overall Progress</h2>
+                    <span>BCS 50 Preparation</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="overall-progress" style="width: 42%"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="solved-count">1,250</div>
+                        <div class="stat-label">Questions Solved</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="memorized-count">850</div>
+                        <div class="stat-label">Topics Memorized</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="concept-count">620</div>
+                        <div class="stat-label">Concepts Cleared</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">42%</div>
+                        <div class="stat-label">Overall Completion</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Daily Goal</h2>
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="dailyGoalChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Subject Progress</h2>
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="chart-container">
+                    <canvas id="subjectProgressChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Input Form -->
+        <section class="task-form">
+            <h2>Add Study Progress</h2>
+            <form id="progress-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select class="form-control" id="subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="Bangla">Bangla</option>
+                            <option value="English">English</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="General Knowledge">General Knowledge</option>
+                            <option value="Science">Science</option>
+                            <option value="ICT">ICT</option>
+                            <option value="Bangladesh Affairs">Bangladesh Affairs</option>
+                            <option value="International Affairs">International Affairs</option>
+                            <option value="Mental Ability">Mental Ability</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="question-type">Question Type</label>
+                        <select class="form-control" id="question-type" required>
+                            <option value="">Select Type</option>
+                            <option value="MCQ">MCQ</option>
+                            <option value="Long">Long Answer</option>
+                            <option value="Both">Both</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="solved">Questions Solved</label>
+                        <input type="number" class="form-control" id="solved" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="memorized">Topics Memorized</label>
+                        <input type="number" class="form-control" id="memorized" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="concepts">Concepts Cleared</label>
+                        <input type="number" class="form-control" id="concepts" min="0" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Progress</button>
+            </form>
+        </section>
+
+        <!-- Task List -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Progress</h2>
+                <i class="fas fa-history"></i>
+            </div>
+            <ul class="task-list" id="task-list">
+                <!-- Tasks will be dynamically added here -->
+            </ul>
+        </section>
+
+        <!-- Study Plan -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">6-Month Study Plan</h2>
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="plan-tabs">
+                <div class="plan-tab active" data-tab="general">General Cadre</div>
+                <div class="plan-tab" data-tab="technical">Technical Cadre</div>
+                <div class="plan-tab" data-tab="weekly">Weekly Routine</div>
+            </div>
+            <div class="plan-content active" id="general-plan">
+                <table class="plan-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Stage & Focus</th>
+                            <th>Tasks</th>
+                            <th>Key Deliverables</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Month 1</td>
+                            <td>Foundation I — Basics</td>
+                            <td>Bangla grammar & literature, English grammar & vocab, Bangladesh history till 1971, Basic science & ICT</td>
+                            <td>1st short notes set, 2–3 MCQ sets/day</td>
+                        </tr>
+                        <tr>
+                            <td>Month 2</td>
+                            <td>Foundation II — Deep Understanding</td>
+                            <td>Constitution, economy, geography, International orgs & world affairs, Math & reasoning basics</td>
+                            <td>Full syllabus outline ready, First mock Preli test</td>
+                        </tr>
+                        <tr>
+                            <td>Month 3</td>
+                            <td>Practice I — Application</td>
+                            <td>Essay writing in Bangla/English, Weekly Preli mock test, Analyze errors</td>
+                            <td>4 essays, 4 mock tests</td>
+                        </tr>
+                        <tr>
+                            <td>Month 4</td>
+                            <td>Practice II — Integration</td>
+                            <td>Mixed-subject revision cycles, Bangladesh + Int'l Affairs writing, Past 10 yrs Preli questions</td>
+                            <td>10 full Preli mocks, Improved writing speed</td>
+                        </tr>
+                        <tr>
+                            <td>Month 5</td>
+                            <td>Preli Sprint & Written Prep Start</td>
+                            <td>Rapid MCQ revision, Daily current affairs, Start Written outlines</td>
+                            <td>Preli mastery, Written plan ready</td>
+                        </tr>
+                        <tr>
+                            <td>Month 6</td>
+                            <td>Written & Viva Prep</td>
+                            <td>Essay, précis, comprehension, Bangladesh & Int'l Affairs deep dive, Mock viva practice</td>
+                            <td>3 written mocks, 3 viva simulations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="plan-content" id="technical-plan">
+                <table class="plan-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Stage & Focus</th>
+                            <th>Tasks</th>
+                            <th>Key Deliverables</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Month 1</td>
+                            <td>Foundation I — Basics</td>
+                            <td>Same as General + review core graduation subjects, Build glossary of technical terms</td>
+                            <td>1st short notes set, 2–3 MCQ sets/day</td>
+                        </tr>
+                        <tr>
+                            <td>Month 2</td>
+                            <td>Foundation II — Deep Understanding</td>
+                            <td>Same topics + start summarizing 2 technical chapters/week</td>
+                            <td>Full syllabus outline ready, First mock Preli test</td>
+                        </tr>
+                        <tr>
+                            <td>Month 3</td>
+                            <td>Practice I — Application</td>
+                            <td>Technical answer writing practice, 1 technical mock/week</td>
+                            <td>4 essays, 4 mock tests</td>
+                        </tr>
+                        <tr>
+                            <td>Month 4</td>
+                            <td>Practice II — Integration</td>
+                            <td>Add technical descriptive papers, Review science & ICT links to your field</td>
+                            <td>10 full Preli mocks, Improved writing speed</td>
+                        </tr>
+                        <tr>
+                            <td>Month 5</td>
+                            <td>Preli Sprint & Written Prep Start</td>
+                            <td>Rapid MCQ + technical revision, Begin written paper drafts</td>
+                            <td>Preli mastery, Written plan ready</td>
+                        </tr>
+                        <tr>
+                            <td>Month 6</td>
+                            <td>Written & Viva Prep</td>
+                            <td>Technical subject revision, Mock viva with tech Qs, Ethical & governance prep</td>
+                            <td>3 written mocks, 3 viva simulations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="plan-content" id="weekly-plan">
+                <table class="plan-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Focus</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>Bangla & English writing</td>
+                            <td>3 hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>Bangladesh Affairs</td>
+                            <td>3 hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Monday</td>
+                            <td>International Affairs</td>
+                            <td>3 hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Math & Logic</td>
+                            <td>2 hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Science / Technical subject</td>
+                            <td>3 hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>ICT + Current Affairs + Essay</td>
+                            <td>3 hrs</td>
+                        </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>Revision + Model Test</td>
+                            <td>4 hrs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BCS 50</h3>
+                    <p>Your complete BCS preparation platform with progress tracking, study plans, and resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Study Plans</a></li>
+                        <li><a href="#">Progress Tracking</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">Mock Tests</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@bcs50.com</li>
+                        <li><i class="fas fa-phone"></i> +880 1XXX-XXXXXX</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 BCS 50. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for charts
+        const dailyGoalData = {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Daily Goal Completion (%)',
+                data: [85, 70, 90, 65, 95, 50, 75],
+                backgroundColor: 'rgba(67, 97, 238, 0.2)',
+                borderColor: 'rgba(67, 97, 238, 1)',
+                borderWidth: 2,
+                tension: 0.4
+            }]
+        };
+
+        const subjectProgressData = {
+            labels: ['Bangla', 'English', 'Mathematics', 'GK', 'Science', 'ICT', 'Bangladesh Affairs'],
+            datasets: [{
+                label: 'Progress (%)',
+                data: [75, 60, 85, 70, 55, 80, 65],
+                backgroundColor: [
+                    'rgba(67, 97, 238, 0.7)',
+                    'rgba(58, 12, 163, 0.7)',
+                    'rgba(114, 9, 183, 0.7)',
+                    'rgba(76, 201, 240, 0.7)',
+                    'rgba(247, 37, 133, 0.7)',
+                    'rgba(72, 149, 239, 0.7)',
+                    'rgba(230, 57, 70, 0.7)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // Initialize charts
+        window.onload = function() {
+            const dailyGoalCtx = document.getElementById('dailyGoalChart').getContext('2d');
+            new Chart(dailyGoalCtx, {
+                type: 'line',
+                data: dailyGoalData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            const subjectProgressCtx = document.getElementById('subjectProgressChart').getContext('2d');
+            new Chart(subjectProgressCtx, {
+                type: 'bar',
+                data: subjectProgressData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Load sample tasks
+            loadSampleTasks();
+        };
+
+        // Study Plan Tabs
+        document.querySelectorAll('.plan-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.plan-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-plan`).classList.add('active');
+            });
+        });
+
+        // Progress Form Submission
+        document.getElementById('progress-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const subject = document.getElementById('subject').value;
+            const questionType = document.getElementById('question-type').value;
+            const solved = parseInt(document.getElementById('solved').value);
+            const memorized = parseInt(document.getElementById('memorized').value);
+            const concepts = parseInt(document.getElementById('concepts').value);
+            
+            if (subject && questionType && solved >= 0 && memorized >= 0 && concepts >= 0) {
+                addTask(subject, questionType, solved, memorized, concepts);
+                updateProgress(solved, memorized, concepts);
+                this.reset();
+            }
+        });
+
+        // Function to add a new task
+        function addTask(subject, type, solved, memorized, concepts) {
+            const taskList = document.getElementById('task-list');
+            const taskItem = document.createElement('li');
+            taskItem.className = 'task-item';
+            
+            taskItem.innerHTML = `
+                <div class="task-info">
+                    <span class="task-subject">${subject}</span>
+                    <span class="task-type">${type}</span>
+                </div>
+                <div class="task-counts">
+                    <div class="count">
+                        <span class="count-value">${solved}</span>
+                        <span class="count-label">Solved</span>
+                    </div>
+                    <div class="count">
+                        <span class="count-value">${memorized}</span>
+                        <span class="count-label">Memorized</span>
+                    </div>
+                    <div class="count">
+                        <span class="count-value">${concepts}</span>
+                        <span class="count-label">Concepts</span>
+                    </div>
+                </div>
+            `;
+            
+            taskList.insertBefore(taskItem, taskList.firstChild);
+        }
+
+        // Function to update overall progress
+        function updateProgress(solved, memorized, concepts) {
+            // Update counts
+            const solvedCount = document.getElementById('solved-count');
+            const memorizedCount = document.getElementById('memorized-count');
+            const conceptCount = document.getElementById('concept-count');
+            
+            solvedCount.textContent = parseInt(solvedCount.textContent) + solved;
+            memorizedCount.textContent = parseInt(memorizedCount.textContent) + memorized;
+            conceptCount.textContent = parseInt(conceptCount.textContent) + concepts;
+            
+            // Update progress bar (simplified calculation)
+            const total = parseInt(solvedCount.textContent) + parseInt(memorizedCount.textContent) + parseInt(conceptCount.textContent);
+            const progressPercentage = Math.min(100, Math.floor(total / 50));
+            document.getElementById('overall-progress').style.width = `${progressPercentage}%`;
+        }
+
+        // Load sample tasks
+        function loadSampleTasks() {
+            const sampleTasks = [
+                { subject: 'Bangla', type: 'MCQ', solved: 25, memorized: 15, concepts: 10 },
+                { subject: 'English', type: 'Long', solved: 10, memorized: 8, concepts: 5 },
+                { subject: 'Mathematics', type: 'Both', solved: 30, memorized: 20, concepts: 15 },
+                { subject: 'General Knowledge', type: 'MCQ', solved: 40, memorized: 25, concepts: 20 }
+            ];
+            
+            sampleTasks.forEach(task => {
+                addTask(task.subject, task.type, task.solved, task.memorized, task.concepts);
+            });
+        }
+    </script>
+</body>
+</html>
